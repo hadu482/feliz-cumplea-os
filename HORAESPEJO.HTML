@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>🪞 Reloj en el Espejo</title>
+  <style>
+    body {
+      background-color: black;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 50px;
+    }
+    label {
+      color: rgb(0, 140, 255);
+      font-size: 16px;
+    }
+    input {
+      font-size: 18px;
+      text-align: center;
+      margin: 10px;
+    }
+    button {
+      background-color: rgb(209, 4, 255);
+      color: white;
+      font-size: 16px;
+      padding: 5px 15px;
+      border: none;
+      cursor: pointer;
+    }
+    #resultado {
+      margin-top: 20px;
+      font-size: 20px;
+      color: rgb(255, 255, 255);
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h2>🪞 Reloj en el Espejo</h2>
+  <label for="hora">Hora en el espejo (HH:MM):</label><br>
+  <input type="text" id="hora" placeholder="01:45"><br>
+  <button onclick="calcular()">Calcular</button>
+
+  <div id="resultado"></div>
+
+  <script>
+    function horaReal(tiempo) {
+      try {
+        let [h, m] = tiempo.split(":").map(Number);
+        if (isNaN(h) || isNaN(m)) return "Formato inválido";
+
+        if (m === 0) {
+          h = 12 - h;
+          m = 0;
+        } else {
+          h = 11 - h;
+          m = 60 - m;
+        }
+        if (h < 0) h += 12;
+        if (h === 12) h = 0;
+
+        return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+      } catch {
+        return "Formato inválido";
+      }
+    }
+
+    function calcular() {
+      const entrada = document.getElementById("hora").value;
+      const resultado = horaReal(entrada);
+      document.getElementById("resultado").textContent = "Hora real: " + resultado;
+    }
+  </script>
+</body>
+</html>
